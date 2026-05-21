@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>TJB info</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-style: normal;
+            background-color: #f0f0f0; 
+            margin: 15px;
+            padding: 5px;
+        }
+        header {
+            background-color: #333333;
+            color: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            height: 100px; 
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin: 0;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: yellow;
+            margin-right: 20px;
+            font-size: 16px;
+        }
+
+        section {
+            background-color: white;
+            border: 1px solid black;
+            width: 95%; 
+            margin: 15px 0px; 
+            padding: 15px;
+        }
+
+        h2 {
+            font-size: 20px;
+            color: black;
+        }
+
+       
+        .myimage {
+            float: left;
+            width: 130px;
+            height: 130px;
+            margin-right: 15px;
+            border-radius: 10px; 
+        }
+
+        table {
+            width: 100%;
+            border: 1px solid black;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 5px;
+        }
+
+        th {
+            background-color: #dddddd;
+        }
+
+       
+        button {
+            padding: 5px 10px;
+            font-size: 14px;
+            border-radius: 4px; 
+        }
+
+        
+        #hidden-text {
+            font-style: italic; 
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    
+    <header>
+        <h1 id="privet title">Welcome to my site</h1>
+        <nav>
+            <a href="#sec1">about me</a>
+            <a href="#sec2">My table</a>
+            <a href="#sec3">interactions</a>
+        </nav>
+    </header>
+
+    
+    <section id="sec1">
+        <h2>about me</h2>
+        <img src="netyphotosorry" alt="my photo" class="myimage">
+        <p>Hello my name is zhantore and it is my final exam in 10 grade</p>
+        <p>below you can find table of some dino and interactions with site</p>
+        <div style="clear: both;"></div>
+    </section>
+
+    <section id="sec2">
+        <h2>dino table</h2>
+        <table>
+            <tr>
+                <th>name</th>
+                <th>period</th>
+                <th>food</th>
+                <th>height</th>
+                <th>place</th>
+            </tr>
+            <tr>
+                <td>Тираннозавр</td>
+                <td>Меловой</td>
+                <td>Мясо</td>
+                <td>12м</td>
+                <td>Америка</td>
+            </tr>
+            <tr>
+                <td>Трицератопс</td>
+                <td>Меловой</td>
+                <td>Трава</td>
+                <td>9м</td>
+                <td>Америка</td>
+            </tr>
+            <tr>
+                <td>Брахиозавр</td>
+                <td>Юрский</td>
+                <td>Трава</td>
+                <td>26м</td>
+                <td>Африка</td>
+            </tr>
+            <tr>
+                <td>Стегозавр</td>
+                <td>Юрский</td>
+                <td>Трава</td>
+                <td>9м</td>
+                <td>Америка</td>
+            </tr>
+            <tr>
+                <td>Велоцираптор</td>
+                <td>Меловой</td>
+                <td>Мясо</td>
+                <td>2м</td>
+                <td>Азия</td>
+            </tr>
+            <tr>
+                <td>Спинозавр</td>
+                <td>Меловой</td>
+                <td>Рыба/Мясо</td>
+                <td>15м</td>
+                <td>Африка</td>
+            </tr>
+            <tr>
+                <td>Анкилозавр</td>
+                <td>Меловой</td>
+                <td>Трава</td>
+                <td>6м</td>
+                <td>Америка</td>
+            </tr>
+            <tr>
+                <td>Диплодок</td>
+                <td>Юрский</td>
+                <td>Трава</td>
+                <td>27м</td>
+                <td>Америка</td>
+            </tr>
+            <tr>
+                <td>Птеранодон</td>
+                <td>Меловой</td>
+                <td>Рыба</td>
+                <td>6м</td>
+                <td>Америка</td>
+            </tr>
+            <tr>
+                <td>Игуанодон</td>
+                <td>Меловой</td>
+                <td>Трава</td>
+                <td>10м</td>
+                <td>Европа</td>
+            </tr>
+        </table>
+
+        <br>
+        <button onclick="showSecret()">top secret</button>
+        <p id="hidden-text" style="display: none;">Secret fact: Dinosaurs' descendants are modern birds!</p>
+    </section>
+    <section id="sec3">
+        <h2>forms and interactions</h2>
+        <p>write your name</p>
+        <input type="text" id="name-field" placeholder="name...">
+        <button onclick="changeHeader()">change header</button>
+
+        <br><br>
+        
+       
+        <p>leave your opinion</p>
+        <input type="text" id="feedback-field" placeholder="feedback...">
+        <button onclick="showAlertData()">send feedback</button>
+        
+        <br><br>
+     
+        <button onclick="changeTextColor()">change colour of text below</button>
+        <p id="text-block">this text brochaho</p>
+    </section>
+
+    <footer>
+        <p>kerieshki</p>
+    </footer>
+
+
+    <script>
+       
+        function changeHeader() {
+            var userName = document.getElementById("name-field").value;
+            if (userName === "") {
+                userName = "nickname";
+            }
+            document.getElementById("privet title").innerHTML = "Welcome, " + userName + "!";
+        }
+        function showAlertData() {
+            var feedback = document.getElementById("feedback-field").value;
+            alert("You writed feedback: " + feedback);
+        }
+
+      
+        function showSecret() {
+            document.getElementById("hidden-text").style.display = "block";
+        }
+
+        
+        function changeTextColor() {
+            var block = document.getElementById("text-block");
+            if (block.style.color === "blue") {
+                block.style.color = "black";
+            } else {
+                block.style.color = "blue";
+            }
+        }
+    </script>
+</body>
+</html>
